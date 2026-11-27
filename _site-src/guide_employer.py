@@ -26,10 +26,6 @@ FAQ = [
     ("Can I buy a Marketplace plan even if my employer offers coverage?",
      "Yes. A job offer never stops you from buying a Marketplace plan during open enrollment or a special enrollment period. "
      "The employer offer only decides whether you get a premium tax credit and, on Silver plans, lower deductibles and copays."),
-    ("What does the checkbox on HealthCare.gov's Browse Plans page do?",
-     "When you preview plans, HealthCare.gov asks whether each person is eligible for coverage through a job, Medicare, Medicaid or CHIP. "
-     "Checking it for someone removes that person's tax credit from the estimate. Check it for a job offer only if the job plan passes both tests on this page; "
-     "if it fails either one, leave it unchecked or the prices you see will be higher than you would pay."),
     ("My employer offers COBRA or retiree coverage. Does that block a tax credit?",
      "Not unless you enroll in it. Being able to sign up for COBRA or a former employer's retiree plan does not affect your tax credit; being enrolled in it does."),
     ("I can join my spouse's plan at work. Does that count?",
@@ -202,9 +198,6 @@ body = f"""
 <p>A job plan meets minimum value if it is designed to pay at least <strong>60% of the total cost of covered care</strong> for a typical group of people, and it substantially covers <strong>hospital stays and doctor visits</strong>. That is about the level of a Bronze Marketplace plan. Most employer plans meet it; the ones that don't are usually low-cost plans built around preventive care, or plans without hospital coverage. You don't have to calculate it yourself: the plan's Summary of Benefits and Coverage says whether it meets the Minimum Value Standards, and your employer can complete HealthCare.gov's <a href="{HC_TOOL}" target="_blank" rel="noopener">Employer Coverage Tool</a> for you.</p>
 
 {CALC}
-
-<h2>What the HealthCare.gov checkbox means</h2>
-<p>When you preview plans on HealthCare.gov, it asks whether each person is &ldquo;eligible for health coverage through a job, Medicare, Medicaid, or CHIP.&rdquo; Checking the box tells HealthCare.gov that person can't get a tax credit, so the prices it shows for them are full price. It does not change which plans you see. The checkbox can't ask about the two tests, so for a job offer, check it only if the job plan is affordable and meets minimum value. If someone with an expensive job plan checks it, the estimate will be higher than what they would actually pay. Our <a href="{APP}" target="_blank" rel="noopener">Covanu tool</a> doesn't ask this question; it assumes no one has another offer, so tell us about any job plan when we talk.</p>
 
 <h2>Before you switch from a job plan</h2>
 <ol>
