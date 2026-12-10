@@ -178,6 +178,8 @@ home_ld = [
 doc = head("Fact-Based Healthcare Decisions | ACA Health Insurance Guidance for North Carolina",
            "Independent, licensed ACA health insurance guidance for North Carolina individuals, families, the self-employed and early retirees. Compare every Marketplace plan with Covanu, then enroll with a licensed agent. Free.",
            "/", home_ld, "website") + nav("/")
+# ChatGPT business profile verification tag (ChatGPT Business Hub, Dec 10, 2026)
+doc = doc.replace('    <meta name="viewport"', '    <meta name="business-profile-verification" content="BQuv29ZBhMkqlyzYyMO4DGuEVFQuZ2tPpac_4YVv3LNE">\n    <meta name="viewport"', 1)
 doc += '    <div class="container">\n' + home_body + '    </div>\n'
 doc += """    <script>
         (function () {
