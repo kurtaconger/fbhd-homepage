@@ -20,3 +20,10 @@ behavioral health unit (HOSP_BH in prep_zones.py) shows as "Unclear" on the page
 Networks: prep_zones.py names each network from the plan names. Within a county the short name is unique ("Blue Home",
 "Blue Local", "Ambetter", "Oscar"); the full name ("Blue Home with Novant Health", "Oscar with Atrium Health") is in
 net_long and is what the tables show. Every NC county now has a guide, so counties.py makes no "coming soon" zone pages.
+
+Search engines (Dec 18 2026): Bing Webmaster Tools verifies the site with the msvalidate.01 tag on the homepage (indexes.py).
+After each publish, run `python indexnow.py` from _site-src (about a minute after the push, once Netlify has deployed) to tell
+Bing which pages changed; `--all` sends every page in sitemap.xml. The key file is 2132b1bcdb069a2546dc365a910706f7.txt in the site root.
+County guides: seo_county.py holds the page-updated date (PAGE_UPDATED), the title and description limits (65 and 160 characters,
+Bing's limits) and the ZIP code list (nc_zips.json, GeoNames data via the zipcodes-us npm package). Change PAGE_UPDATED when you
+change the guides' content.

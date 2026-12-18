@@ -79,7 +79,7 @@ def nav(current):
         items.append(f'<li><a class="nav-link" href="{href}"{cur}>{label}</a></li>')
     return f"""    <nav class="site-nav" aria-label="Main">
         <div class="nav-inner">
-            <a class="nav-brand" href="/"><img src="/MFHD_LOGO.png" alt=""> <span class="nav-brand-text">Fact-Based Healthcare Decisions</span></a>
+            <a class="nav-brand" href="/"><img src="/MFHD_LOGO.png" alt="Fact-Based Healthcare Decisions logo"> <span class="nav-brand-text">Fact-Based Healthcare Decisions</span></a>
             <button class="nav-cta nav-cta-phone" type="button" data-contact aria-haspopup="dialog" aria-controls="contact-dialog">Enroll Now</button>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
             <ul id="site-menu">
@@ -225,7 +225,7 @@ def breadcrumb_ld(items):
     }
 
 
-def article_ld(title, desc, path, faq=None, date=None):
+def article_ld(title, desc, path, faq=None, date=None, modified=None):
     ld = [{
         "@context": "https://schema.org",
         "@type": "Article",
@@ -233,7 +233,7 @@ def article_ld(title, desc, path, faq=None, date=None):
         "description": desc,
         "url": BASE + path,
         "datePublished": date or UPDATED,
-        "dateModified": date or UPDATED,
+        "dateModified": modified or date or UPDATED,
         "author": PERSON,
         "publisher": {"@type": "Organization", "name": "Fact-Based Healthcare Decisions", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "/MFHD_LOGO.png"}},
         "mainEntityOfPage": BASE + path,
@@ -270,7 +270,7 @@ def cta(heading="See your own prices in two minutes", text=None):
 
 def author_box():
     return """<div class="author-box">
-    <img src="/MFHD_LOGO.png" alt="">
+    <img src="/MFHD_LOGO.png" alt="Fact-Based Healthcare Decisions logo">
     <div>
         <p><strong>About this Content.</strong> The first draft of this content was created by a Gen AI tool. The content was reviewed and edited by Kurt Conger, an independent, licensed North Carolina health insurance agent (NPN 21720013) and a co-founder of Fact-Based Healthcare Decisions and <a href="https://covanu.com" target="_blank" rel="noopener">Covanu</a>, a plan-selection tool built on HealthCare.gov data. Kurt lives in Carteret County and helps North Carolinians who need health insurance.</p>
     </div>
@@ -292,8 +292,8 @@ def write(path, content):
     print("wrote", full)
 
 
-def page(path, title, desc, current, crumbs, body, faq=None, extra_ld=None, reading=None, og_type="article", date=None):
-    ld = article_ld(title, desc, path, faq, date) + [breadcrumb_ld(crumbs)] + (extra_ld or [])
+def page(path, title, desc, current, crumbs, body, faq=None, extra_ld=None, reading=None, og_type="article", date=None, modified=None):
+    ld = article_ld(title, desc, path, faq, date, modified) + [breadcrumb_ld(crumbs)] + (extra_ld or [])
     doc = head(title, desc, path, ld, og_type) + nav(current)
     doc += '    <div class="container">\n'
     doc += breadcrumb(crumbs)

@@ -9,6 +9,7 @@ reproduced HealthCare.gov's prices to within 3 cents wherever we compared.
 import json, os, re
 import fbsite
 from fbsite import *
+import seo_county
 from counties import money, NET_HMO, NET_PPO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -398,13 +399,14 @@ assert set(TEXT) == {(p["ins"], p["design"]) for p in P.values()}, set(TEXT) ^ {
 
 def nh_byline(reading):
     return (f'<p class="byline">Content drafted by Generative AI tools and reviewed and edited by <a href="/#about">Kurt Conger</a>, independent licensed NC health insurance agent (NPN 21720013) '
-            f'&middot; Updated {CHECKED_H} &middot; {reading} &middot; Plan data: HealthCare.gov plan preview, 2027 plan year</p>')
+            f'&middot; Updated {seo_county.PAGE_UPDATED_H} &middot; {reading} &middot; Plan data: HealthCare.gov plan preview, 2027 plan year</p>')
 
 
 def build():
-    TITLE = f"{FULL}, NC Health Insurance for 2027: All 75 Marketplace Plans Explained"
-    DESC = (f"Every 2027 Marketplace plan in {FULL}, NC (Wilmington): 75 plans from Ambetter, Blue Cross, UnitedHealthcare and Oscar, "
-            "prices by age and income, and which networks include New Hanover Regional.")
+    TITLE = seo_county.title(FULL, 75)
+    DESC = seo_county.desc(f"{FULL}, NC (Wilmington): all 75 ACA Marketplace plans for 2027",
+                           " from Ambetter, Blue Cross, UnitedHealthcare and Oscar", ", with prices by age and income",
+                           " and which networks include New Hanover Regional")
     CRUMBS = [("/", "Home"), ("/counties/", "County Guides"), (None, FULL)]
 
     a_lo, a_hi, a_n = AMB_X
@@ -600,6 +602,8 @@ def build():
 </table>
 </div>
 
+{seo_county.zips_section("New Hanover", FULL)}
+
 <div class="callout caution">
 <p><strong>About the prices on this page.</strong> Premiums and benefits come from HealthCare.gov's plan preview for {FULL} (ZIP 28401, FIPS 37129), plan year 2027, non-tobacco users, checked {CHECKED_H}. Prices at age 45, the after-credit prices for the single households and the family, and the cost-sharing reductions are HealthCare.gov's own figures; prices at ages 27, 30 and 60 and some couple prices are calculated from them with the federal age-rating curve North Carolina uses, which matched HealthCare.gov to within a few cents wherever we compared. Your own price depends on each household member's age, your income estimate and whether anyone uses tobacco. Confirm benefits in the plan's Summary of Benefits and Coverage before you enroll.</p>
 </div>
@@ -618,6 +622,7 @@ def build():
     'IRS Rev. Proc. 2026-24 (2027 HSA limits) and IRS Notice 2026-5 (Bronze and catastrophic Marketplace plans treated as HSA-eligible high-deductible plans).',
     f'<a href="{SCOTTS_HILL}" target="_blank" rel="noopener">Novant Health, Scotts Hill Medical Center</a>.',
     'Blue Cross NC provider directories: <a href="' + NET_HMO + '" target="_blank" rel="noopener">Blue Care</a>, <a href="' + NET_PPO + '" target="_blank" rel="noopener">Blue Advantage</a>.',
+    seo_county.GEONAMES,
 ])}
 """
     words = len(re.sub(r"<[^>]+>", " ", body).split()) + sum(len((q + " " + a).split()) for q, a in FAQ)
@@ -627,7 +632,7 @@ def build():
     saved = fbsite.UPDATED
     fbsite.UPDATED = CHECKED  # article dates in the structured data
     try:
-        page(PATH, TITLE, DESC, "/counties/", CRUMBS, body, faq=FAQ, reading=reading)
+        page(PATH, TITLE, DESC, "/counties/", CRUMBS, body, faq=FAQ, reading=reading, modified=seo_county.PAGE_UPDATED)
     finally:
         fbsite.UPDATED = saved
     return words

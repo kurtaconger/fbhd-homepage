@@ -1,5 +1,6 @@
 import json
 from fbsite import *
+import seo_county
 
 import os
 RA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ra_premiums.json")))
@@ -300,8 +301,9 @@ def _county_page(c):
     g_minus_b_lo = min(gold_vs_bronze) - max(bronze_45)
     g_minus_b_hi = max(gold_vs_bronze) - min(bronze_45)
 
-    TITLE = f"{full_name}, NC Health Insurance for 2027: All 20 Blue Cross Plans Explained"
-    DESC = f"Every 2027 ACA Marketplace plan in {full_name}, NC ({c['short']}): prices by age and income, Blue Care HMO vs. Blue Advantage PPO, which plan fits which situation, and the drug-list question answered."
+    TITLE = seo_county.title(full_name, 20, "Blue Cross Plans")
+    DESC = seo_county.desc(f"{full_name}, NC ({c['short']}): all 20 ACA Marketplace plans for 2027",
+                           ", with prices by age and income", ", Blue Care HMO vs. Blue Advantage PPO", " and which plan fits which situation")
     CRUMBS = [("/", "Home"), ("/counties/", "County Guides"), (None, full_name)]
 
     if ra in ("ra12", "ra16"):
@@ -367,7 +369,7 @@ def _county_page(c):
 
     body = f"""
 <h1>Health Insurance in {full_name}, NC for 2027: All 20 Blue Cross Plans Explained</h1>
-{byline("12 minute read")}
+{byline("12 minute read", updated=seo_county.PAGE_UPDATED_H)}
 
 <p class="lede">If you buy your own health insurance in {full_name} ({c['towns']}) you have one insurer, Blue Cross and Blue Shield of North Carolina, and 20 Marketplace plans to choose from. This guide uses the official HealthCare.gov plan data for 2027 to explain what the plans cost, how they differ, and which one fits which situation.</p>
 
@@ -472,6 +474,8 @@ def _county_page(c):
 </table>
 </div>
 
+{seo_county.zips_section(name, full_name)}
+
 <div class="callout caution">
 <p><strong>About the prices on this page.</strong> Premiums come from the HealthCare.gov Marketplace API for {full_name} (FIPS {c['fips']}), plan year 2027, non-tobacco users, pulled {DATE_H}. Your own price depends on each household member's age, your income estimate and whether anyone uses tobacco. Benefit details are from the plans' official data; confirm them in the Summary of Benefits and Coverage before you enroll.</p>
 </div>
@@ -488,9 +492,10 @@ def _county_page(c):
     '<a href="https://kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/" target="_blank" rel="noopener">KFF, 9 Things to Watch for the 2027 ACA Open Enrollment Period</a> (expiration of enhanced credits, repayment caps, catastrophic plan eligibility).',
     'IRS Rev. Proc. 2026-24 (2027 HSA limits) and IRS Notice 2026-5 (Bronze and catastrophic Marketplace plans treated as HSA-eligible high-deductible plans).',
     'Blue Cross NC provider directories: <a href="' + NET_HMO + '" target="_blank" rel="noopener">Blue Care</a>, <a href="' + NET_PPO + '" target="_blank" rel="noopener">Blue Advantage</a>.',
+    seo_county.GEONAMES,
 ])}
 """
-    page(path, TITLE, DESC, "/counties/", CRUMBS, body, faq=FAQ, reading="12 minute read")
+    page(path, TITLE, DESC, "/counties/", CRUMBS, body, faq=FAQ, reading="12 minute read", modified=seo_county.PAGE_UPDATED)
 
 
 def county_page(c):

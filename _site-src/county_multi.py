@@ -13,6 +13,7 @@ Blue Advantage plans use the template in counties.py.
 import json, os
 import fbsite
 from fbsite import *
+import seo_county
 from counties import money, MULTI_GUIDES, COUNTIES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -569,13 +570,14 @@ def build(g):
     hosp_sentences = [group_sentence(sig, ks) for sig, ks in hosp_groups()]
 
     # ---------- title and description ----------
-    TITLE = f"{FULL}, NC Health Insurance for 2027: All {c.N} Marketplace Plans Explained"
+    TITLE = seo_county.title(FULL, c.N)
     if multi_ins:
-        DESC = (f"Every 2027 Marketplace plan in {FULL}, NC ({g['short']}): {c.N} plans from {join([INS_SHORT[i] for i in c.ins])}, "
-                f"prices by age and income, and which networks include {c.hname(hosp_keys[0])}.")
+        DESC = seo_county.desc(f"{FULL}, NC ({g['short']}): all {c.N} ACA Marketplace plans for 2027",
+                               f" from {join([INS_SHORT[i] for i in c.ins])}", ", with prices by age and income",
+                               f" and which networks include {c.hname(hosp_keys[0])}" if hosp_keys else "")
     else:
-        DESC = (f"Every 2027 Marketplace plan in {FULL}, NC ({g['short']}): {c.N} Blue Cross plans in {NUMW[len(c.nets)]} network{'s' if multi_net else ''}, "
-                f"prices by age and income, and which hospitals are in network.")
+        DESC = seo_county.desc(f"{FULL}, NC ({g['short']}): all {c.N} ACA Marketplace plans for 2027",
+                               " from Blue Cross NC", ", with prices by age and income", " and which hospitals are in network")
     CRUMBS = [("/", "Home"), ("/counties/", "County Guides"), (None, FULL)]
 
     ptypes = sorted({c.ptype(n) for n in c.nets})
@@ -1234,6 +1236,8 @@ def build(g):
 </table>
 </div>
 
+{seo_county.zips_section(NAME, FULL)}
+
 <div class="callout caution">
 <p><strong>About the prices on this page.</strong> Premiums, tax credits, cost-sharing reductions and benefits come from the HealthCare.gov Marketplace API for {FULL} (ZIP {c.d['zip']}, FIPS {c.fips}), plan year 2027, non-tobacco users, retrieved {CHECKED_H}; every price on this page is HealthCare.gov's own figure for that household. Every ZIP code in the county returned the same {c.N} plans. Your own price depends on each household member's age, your income estimate and whether anyone uses tobacco. Confirm benefits in the plan's Summary of Benefits and Coverage before you enroll.</p>
 </div>
@@ -1250,6 +1254,7 @@ def build(g):
     '<a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" target="_blank" rel="noopener">HHS 2026 Poverty Guidelines</a> (used for 2027 Marketplace eligibility).',
     '<a href="https://kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/" target="_blank" rel="noopener">KFF, 9 Things to Watch for the 2027 ACA Open Enrollment Period</a> (expiration of enhanced credits, repayment caps, catastrophic plan eligibility).',
     'IRS Rev. Proc. 2026-24 (2027 HSA limits) and IRS Notice 2026-5 (Bronze and catastrophic Marketplace plans treated as HSA-eligible high-deductible plans).',
+    seo_county.GEONAMES,
 ] if True else [])}
 """
     body = body.replace("<li></li>", "")
@@ -1260,7 +1265,7 @@ def build(g):
     saved = fbsite.UPDATED
     fbsite.UPDATED = CHECKED
     try:
-        page(c.path, TITLE, DESC, "/counties/", CRUMBS, body, faq=FAQ, reading=reading)
+        page(c.path, TITLE, DESC, "/counties/", CRUMBS, body, faq=FAQ, reading=reading, modified=seo_county.PAGE_UPDATED)
     finally:
         fbsite.UPDATED = saved
     return c
@@ -1268,7 +1273,7 @@ def build(g):
 
 def byline_multi(reading):
     return (f'<p class="byline">Content drafted by Generative AI tools and reviewed and edited by <a href="/#about">Kurt Conger</a>, independent licensed NC health insurance agent (NPN 21720013) '
-            f'&middot; Updated {CHECKED_H} &middot; {reading} &middot; Plan data: HealthCare.gov Marketplace API, 2027 plan year</p>')
+            f'&middot; Updated {seo_county.PAGE_UPDATED_H} &middot; {reading} &middot; Plan data: HealthCare.gov Marketplace API, 2027 plan year</p>')
 
 
 # New Hanover is listed with its rating area's guides in the related links

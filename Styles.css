@@ -1554,3 +1554,7 @@ details.plan > p:last-child {
     .calc input[type="text"], .calc select { width: 100%; }
     .calc-money { width: 100%; }
 }
+
+/* County guides: ZIP codes and towns (Dec 18 2026) */
+.zip-list .zip-towns{list-style:none;padding-left:0;margin:0.5em 0 1.5em;font-size:0.95em;line-height:1.6}
+.zip-list .zip-towns li{margin:0 0 0.35em}
