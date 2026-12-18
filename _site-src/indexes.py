@@ -180,6 +180,8 @@ doc = head("Fact-Based Healthcare Decisions | ACA Health Insurance Guidance for 
            "/", home_ld, "website") + nav("/")
 # ChatGPT business profile verification tag (ChatGPT Business Hub, Dec 10, 2026)
 doc = doc.replace('    <meta name="viewport"', '    <meta name="business-profile-verification" content="BQuv29ZBhMkqlyzYyMO4DGuEVFQuZ2tPpac_4Yv3LNE">\n    <meta name="viewport"', 1)
+# Bing Webmaster Tools site verification (Kurt, Dec 18 2026). Bing says to keep it after verification.
+doc = doc.replace('    <meta name="viewport"', '    <meta name="msvalidate.01" content="527EB9F78019CDDC5B3D6A92F6E98477">\n    <meta name="viewport"', 1)
 doc += '    <div class="container">\n' + home_body + '    </div>\n'
 doc += """    <script>
         (function () {
