@@ -662,6 +662,11 @@ body {
     display: none;
 }
 
+/* "Enroll Now" next to the menu button, shown only on phones (Kurt, Dec 18 2026); desktops have it in the menu row */
+.site-nav .nav-cta.nav-cta-phone {
+    display: none;
+}
+
 .breadcrumb {
     font-size: 0.9rem;
     color: #666;
@@ -1157,6 +1162,23 @@ table.data caption {
         width: 100%;
         margin-top: 12px;
         text-align: center;
+    }
+
+    .site-nav .nav-cta.nav-cta-phone {
+        display: block;
+        width: auto;
+        margin: 0 0 0 auto;
+        flex-shrink: 0;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        white-space: nowrap;
+    }
+
+    /* The same button is already in the header on phones, so the menu doesn't repeat it */
+    .site-nav ul .nav-cta,
+    .site-nav ul li:has(> .nav-cta) {
+        display: none;
     }
 }
 
