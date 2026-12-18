@@ -11,8 +11,10 @@ EMAIL = "kurt.conger@gmail.com"
 PHONE = "252-570-7239"
 PHONE_TEL = "+12525707239"
 
-# "Contact Us" button: opens the contact popup (email, phone, calendar) that footer() adds to every page
-CONTACT_BTN = '<button class="contact-btn" type="button" data-contact aria-haspopup="dialog" aria-controls="contact-dialog">Contact Us</button>'
+# "Enroll Now" button (was "Contact Us", Kurt Dec 18 2026): opens the contact popup (email, phone, calendar) that footer() adds to every page
+CONTACT_BTN = '<button class="contact-btn" type="button" data-contact aria-haspopup="dialog" aria-controls="contact-dialog">Enroll Now</button>'
+# The license page asks "Questions about Kurt's license...?", so its button keeps the old wording.
+CONTACT_BTN_ASK = CONTACT_BTN.replace(">Enroll Now<", ">Contact Us<")
 
 NAV = [("/", "Home"), ("/counties/", "County Guides"), ("/questions/", "Common Questions"), ("/about/", "How We Work")]
 
@@ -81,7 +83,7 @@ def nav(current):
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
             <ul id="site-menu">
                 {''.join(items)}
-                <li><button class="nav-cta" type="button" data-contact aria-haspopup="dialog" aria-controls="contact-dialog">Contact Us</button></li>
+                <li><button class="nav-cta" type="button" data-contact aria-haspopup="dialog" aria-controls="contact-dialog">Enroll Now</button></li>
             </ul>
         </div>
         <script>
@@ -147,8 +149,9 @@ _ICON_CAL = _ICON % '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M
 CONTACT_DIALOG = """    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
         <div class="contact-dialog-body">
             <button class="contact-dialog-close" type="button" aria-label="Close" data-contact-close>&times;</button>
-            <h2 id="contact-dialog-title">Contact Us</h2>
+            <h2 id="contact-dialog-title">Enroll Now</h2>
             <p class="contact-dialog-sub">Kurt Conger, independent licensed NC health insurance agent</p>
+            <p class="contact-dialog-free"><strong>My help is free.</strong> You pay the same premium whether you enroll with me or on your own. The insurance company pays me, not you.</p>
             <a class="contact-option" href="mailto:""" + EMAIL + """">""" + _ICON_MAIL + """<span><strong>Email</strong><span>""" + EMAIL + """</span></span></a>
             <a class="contact-option" href="tel:""" + PHONE_TEL + """">""" + _ICON_PHONE + """<span><strong>Call</strong><span>""" + PHONE + """</span></span></a>
             <a class="contact-option phone-only" href="sms:""" + PHONE_TEL + """">""" + _ICON_TEXT + """<span><strong>Text</strong><span>""" + PHONE + """</span></span></a>

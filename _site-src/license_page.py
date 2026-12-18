@@ -44,7 +44,7 @@ body = f"""<h1>Verify Kurt Conger&rsquo;s North Carolina insurance license</h1>
 <p>Every first-time applicant for a North Carolina resident insurance producer license must be fingerprinted for a state and federal criminal history check, as required by North Carolina General Statute 58-33-48. The Department of Insurance reviews the criminal history record, along with the applicant&rsquo;s answers to the application&rsquo;s background questions, before it decides whether to issue the license.</p>
 <p>Kurt completed this background check before North Carolina issued his license on September 19, 2025.</p>
 
-<p class="license-contact">Questions about Kurt&rsquo;s license or your coverage? {CONTACT_BTN}</p>
+<p class="license-contact">Questions about Kurt&rsquo;s license or your coverage? {CONTACT_BTN_ASK}</p>
 
 {sources([
     f'<a href="{NAIC}" target="_blank" rel="noopener">NAIC State Based Systems license lookup</a> for North Carolina, license 21720013.',

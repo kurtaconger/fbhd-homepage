@@ -582,6 +582,18 @@ body {
     margin: 0 30px 8px 0;
 }
 
+/* "My help is free" note in the Enroll Now popup (Kurt, Dec 18 2026) */
+.contact-dialog-free {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #1f3b2c;
+    background: #eaf5ee;
+    border-left: 3px solid #1f7a4a;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 4px 0 12px;
+}
+
 .contact-dialog-close {
     position: absolute;
     top: 10px;
