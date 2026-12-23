@@ -122,6 +122,7 @@ def build_carrier(c):
     _lus = Counter(p.get("lu") for p in provs if p.get("lu"))
     data_date = _lus.most_common(1)[0][0] if _lus else retrieved  # the date most of the records carry
     by_spec = defaultdict(list)
+    cstat = defaultdict(lambda: {"total": 0, "sp": defaultdict(int)})
     for p in provs:
         t = p.get("t")
         is_fac = t in ("FACILITY", "GROUP") or not p.get("n")
@@ -152,6 +153,11 @@ def build_carrier(c):
         row = dict(sk=re.sub(r"^[^a-z0-9]+", "", sk) or sk, fac=is_fac, name=name, sp=sp, lines=lines, acc=(p.get("acc") or "").lower(), nets=p.get("nets") or [])
         for s in sp:
             by_spec[s].append(row)
+        # county stats for the county guides: providers with at least one office in the county
+        for cty in {ZIP2COUNTY.get(str(a[3])[:5]) for a in p["ad"]} - {None}:
+            cstat[cty]["total"] += 1
+            for s in sp:
+                cstat[cty]["sp"][s] += 1
     root = f"/providers/{c['slug']}/"
     crumbs0 = [("/", "Home"), ("/providers/", "Providers")]
     upd_h = nice_date(data_date)
@@ -267,10 +273,13 @@ q.addEventListener("input",function(){{var v=q.value.toLowerCase().trim();var n=
                  "/providers/", crumbs, body, date=retrieved, modified=data_date)
             all_pages.append(slugs[s] + "/" + slug_part.rstrip("/") if slug_part else slugs[s])
     print(c["name"], "providers:", total, "specialties:", len(specs))
+    COUNTY_STATS[c["slug"]] = {k: {"total": v["total"], "top": [[sp_, slugs[sp_], n] for sp_, n in sorted(v["sp"].items(), key=lambda x: -x[1]) if not all(r["fac"] for r in by_spec[sp_])][:6]}
+                               for k, v in cstat.items()}
     return dict(slug=c["slug"], name=c["name"], total=total, upd=data_date, upd_h=upd_h,
                 pages=all_pages)
 
 
+COUNTY_STATS = {}
 RESULTS = [build_carrier(c) for c in CARRIERS if os.path.exists(c["file"][0] if isinstance(c["file"], list) else c["file"])]
 
 # ---------- /providers/ ----------
@@ -291,3 +300,5 @@ page("/providers/", "NC Health Insurance Provider Directories by Insurer (2027) 
 
 with open(os.path.join(HERE, "providers_index.json"), "w", encoding="utf-8") as f:
     json.dump(RESULTS, f)
+with open(os.path.join(HERE, "providers_county.json"), "w", encoding="utf-8") as f:
+    json.dump({"carriers": {r["slug"]: {"name": r["name"], "upd_h": r["upd_h"]} for r in RESULTS}, "stats": COUNTY_STATS}, f)

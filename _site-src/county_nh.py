@@ -603,6 +603,7 @@ def build():
 </div>
 
 {seo_county.zips_section("New Hanover", FULL)}
+{seo_county.providers_section("New Hanover", FULL)}
 
 <div class="callout caution">
 <p><strong>About the prices on this page.</strong> Premiums and benefits come from HealthCare.gov's plan preview for {FULL} (ZIP 28401, FIPS 37129), plan year 2027, non-tobacco users, checked {CHECKED_H}. Prices at age 45, the after-credit prices for the single households and the family, and the cost-sharing reductions are HealthCare.gov's own figures; prices at ages 27, 30 and 60 and some couple prices are calculated from them with the federal age-rating curve North Carolina uses, which matched HealthCare.gov to within a few cents wherever we compared. Your own price depends on each household member's age, your income estimate and whether anyone uses tobacco. Confirm benefits in the plan's Summary of Benefits and Coverage before you enroll.</p>

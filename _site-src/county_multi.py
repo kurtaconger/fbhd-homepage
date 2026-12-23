@@ -1237,6 +1237,7 @@ def build(g):
 </div>
 
 {seo_county.zips_section(NAME, FULL)}
+{seo_county.providers_section(NAME, FULL)}
 
 <div class="callout caution">
 <p><strong>About the prices on this page.</strong> Premiums, tax credits, cost-sharing reductions and benefits come from the HealthCare.gov Marketplace API for {FULL} (ZIP {c.d['zip']}, FIPS {c.fips}), plan year 2027, non-tobacco users, retrieved {CHECKED_H}; every price on this page is HealthCare.gov's own figure for that household. Every ZIP code in the county returned the same {c.N} plans. Your own price depends on each household member's age, your income estimate and whether anyone uses tobacco. Confirm benefits in the plan's Summary of Benefits and Coverage before you enroll.</p>

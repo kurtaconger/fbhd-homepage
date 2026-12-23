@@ -475,6 +475,7 @@ def _county_page(c):
 </div>
 
 {seo_county.zips_section(name, full_name)}
+{seo_county.providers_section(name, full_name)}
 
 <div class="callout caution">
 <p><strong>About the prices on this page.</strong> Premiums come from the HealthCare.gov Marketplace API for {full_name} (FIPS {c['fips']}), plan year 2027, non-tobacco users, pulled {DATE_H}. Your own price depends on each household member's age, your income estimate and whether anyone uses tobacco. Benefit details are from the plans' official data; confirm them in the Summary of Benefits and Coverage before you enroll.</p>
