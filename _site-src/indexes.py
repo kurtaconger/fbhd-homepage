@@ -210,9 +210,18 @@ write("/404.html", doc)
 
 # ---------- sitemap, robots, llms.txt ----------
 urls = ["/", "/questions/", "/counties/", "/about/", "/license/"] + [h for h, _, _ in GUIDES] + [f"/counties/{c['slug']}/" for c in ALL_GUIDES] + [f"/counties/zone-{z}/" for z in sorted(ZONES, key=int) if z not in LIVE_ZONES] + ["/agents"]
+import json as _jpv, os as _opv
+_pvf = _opv.path.join(_opv.path.dirname(_opv.path.abspath(__file__)), "providers_index.json")
+_PV = _jpv.load(open(_pvf, encoding="utf-8")) if _opv.path.exists(_pvf) else []
+if _PV:
+    urls += ["/providers/"] + [u for r in _PV for u in [f"/providers/{r['slug']}/"] + [f"/providers/{r['slug']}/{c}/" for c in r["pages"]]]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 lastmod = {f"/counties/{g['slug']}/": g["updated"] for g in ALL_GUIDES if "updated" in g}
 lastmod.update(GUIDE_DATES)
+for r in _PV:
+    lastmod[f"/providers/{r['slug']}/"] = r["upd"]
+    for c in r["pages"]:
+        lastmod[f"/providers/{r['slug']}/{c}/"] = r["upd"]
 for u in urls:
     pri = "1.0" if u == "/" else ("0.9" if u.count("/") >= 3 else "0.7")
     sm.append(f"  <url><loc>{BASE}{u}</loc><lastmod>{lastmod.get(u, UPDATED)}</lastmod><changefreq>monthly</changefreq><priority>{pri}</priority></url>")
@@ -238,6 +247,11 @@ _Z = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
 _tot = {c["county"]: c["total"] for c in _Z["counties"].values()}
 _lo, _hi = min(_tot.values()), max(_tot.values())
 plan_range = f"from {_lo} plans in {' and '.join(sorted(k for k, v in _tot.items() if v == _lo))} County to {_hi} in {', '.join(sorted(k for k, v in _tot.items() if v == _hi))}"
+PV_LLMS = ""
+if _PV:
+    PV_LLMS = "## Provider directories\n\n" + "\n".join(
+        f"- [{r['name']} North Carolina provider directory by specialty]({BASE}/providers/{r['slug']}/): every doctor, clinician, hospital, pharmacy and facility in network on at least one {r['name']} 2027 North Carolina Marketplace plan ({r['total']:,} providers), with specialty, name and each North Carolina address and county, one page per specialty; last updated {r['upd_h']}."
+        for r in _PV) + "\n\n"
 write("/llms.txt", f"""# Fact-Based Healthcare Decisions
 
 > Independent, licensed ACA (Affordable Care Act) health insurance guidance for North Carolina individuals, families, self-employed people and early retirees, drafted with Generative AI tools and reviewed and edited by Kurt Conger (NC Health Producer, NPN 21720013). Guides are built from the official HealthCare.gov Marketplace API data for the current plan year (2027) and state the date they were last checked. Help is free to consumers; insurers pay agent commissions.
@@ -279,7 +293,7 @@ New Hanover County (Wilmington, CMS rating area 15) has four Marketplace carrier
 - Children's dental: included in Blue Cross NC and UnitedHealthcare Marketplace plans (checkups covered in full; other care after the medical deductible on most plans), not in Ambetter, AmeriHealth Caritas Next or Oscar plans. Stand-alone children's dental plans on the North Carolina Marketplace cost about $21 to $58 a month per child for 2027, with $25 to $155 deductibles and $350 to $450 yearly out-of-pocket limits per child.
 - In New Hanover County the 2027 benchmark (second-lowest-cost Silver) is Ambetter Clear Silver with $0 Insulin Options ($732 a month at age 45). Ambetter's standardized Silver costs $740 at 45; the identical standardized design costs $978 to $1,184 from Blue Cross, Oscar and UnitedHealthcare. Novant Health New Hanover Regional Medical Center was in network on every Ambetter, Blue Cross and UnitedHealthcare plan and on no Oscar plan (HealthCare.gov lookup, November 10, 2026). No catastrophic plan is offered.
 
-## About
+{PV_LLMS}## About
 
 - [How we work]({BASE}/about/)
 - [Covanu plan selector]({APP}): compares every plan in a county with the user's subsidy, medications and doctors.

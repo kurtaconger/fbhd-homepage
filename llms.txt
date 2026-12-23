@@ -136,6 +136,10 @@ New Hanover County (Wilmington, CMS rating area 15) has four Marketplace carrier
 - Children's dental: included in Blue Cross NC and UnitedHealthcare Marketplace plans (checkups covered in full; other care after the medical deductible on most plans), not in Ambetter, AmeriHealth Caritas Next or Oscar plans. Stand-alone children's dental plans on the North Carolina Marketplace cost about $21 to $58 a month per child for 2027, with $25 to $155 deductibles and $350 to $450 yearly out-of-pocket limits per child.
 - In New Hanover County the 2027 benchmark (second-lowest-cost Silver) is Ambetter Clear Silver with $0 Insulin Options ($732 a month at age 45). Ambetter's standardized Silver costs $740 at 45; the identical standardized design costs $978 to $1,184 from Blue Cross, Oscar and UnitedHealthcare. Novant Health New Hanover Regional Medical Center was in network on every Ambetter, Blue Cross and UnitedHealthcare plan and on no Oscar plan (HealthCare.gov lookup, November 10, 2026). No catastrophic plan is offered.
 
+## Provider directories
+
+- [Ambetter North Carolina provider directory by specialty](https://factbasedhealthcaredecisions.com/providers/ambetter/): every doctor, clinician, hospital, pharmacy and facility in network on at least one Ambetter 2027 North Carolina Marketplace plan (26,328 providers), with specialty, name and each North Carolina address and county, one page per specialty; last updated December 22, 2026.
+
 ## About
 
 - [How we work](https://factbasedhealthcaredecisions.com/about/)

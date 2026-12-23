@@ -1558,3 +1558,59 @@ details.plan > p:last-child {
 /* County guides: ZIP codes and towns (Dec 18 2026) */
 .zip-list .zip-towns{list-style:none;padding-left:0;margin:0.5em 0 1.5em;font-size:0.95em;line-height:1.6}
 .zip-list .zip-towns li{margin:0 0 0.35em}
+
+/* Providers menu (Dec 2026): sub-menu per insurer */
+.site-nav li.has-sub { position: relative; }
+.site-nav .nav-caret { font-size: 0.7em; }
+.site-nav .sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -14px;
+    z-index: 60;
+    min-width: 190px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 0;
+    background: #fff;
+    border: 1px solid #d7e3e5;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+.site-nav li.has-sub:hover > .sub-menu,
+.site-nav li.has-sub:focus-within > .sub-menu { display: flex; }
+.site-nav .sub-menu a.nav-link { display: block; padding: 8px 14px; white-space: nowrap; }
+@media (max-width: 700px) {
+    .site-nav .sub-menu,
+    .site-nav li.has-sub:hover > .sub-menu {
+        display: flex;
+        position: static;
+        min-width: 0;
+        padding: 0 0 0 18px;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .site-nav .nav-caret { display: none; }
+}
+
+/* Provider directory pages */
+.pv-updated { background: #eef3fa; border-radius: 6px; padding: 8px 12px; }
+.pv-counties { list-style: none; columns: 4 160px; column-gap: 24px; padding: 0; margin: 16px 0 24px; }
+.pv-counties li { padding: 3px 0; break-inside: avoid; }
+.pv-count { color: #666; font-size: 0.85rem; }
+.pv-none { color: #888; }
+.pv-filter input { width: 100%; max-width: 360px; padding: 8px 10px; border: 1px solid #c9d6d8; border-radius: 6px; font: inherit; margin-top: 4px; }
+.pv-table td:first-child { width: 26%; }
+.pv-table td:nth-child(2) { width: 28%; }
+.pv-note { display: block; color: #8a5a00; font-size: 0.82rem; }
+.pv-empty { display: none; color: #666; padding: 10px 0; }
+@media (max-width: 700px) {
+    .pv-table thead { display: none; }
+    .pv-table, .pv-table tbody, .pv-table tr, .pv-table td { display: block; width: auto !important; }
+    .pv-table tr { border-bottom: 1px solid #d7e3e5; padding: 8px 0; }
+    .pv-table td { border: 0; padding: 2px 10px; }
+    .pv-table td:first-child { color: #555; font-size: 0.85rem; }
+    .pv-table td:nth-child(2) { font-weight: 600; }
+}

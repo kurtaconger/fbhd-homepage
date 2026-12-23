@@ -16,7 +16,8 @@ CONTACT_BTN = '<button class="contact-btn" type="button" data-contact aria-haspo
 # The license page asks "Questions about Kurt's license...?", so its button keeps the old wording.
 CONTACT_BTN_ASK = CONTACT_BTN.replace(">Enroll Now<", ">Contact Us<")
 
-NAV = [("/", "Home"), ("/counties/", "County Guides"), ("/questions/", "Common Questions"), ("/about/", "How We Work")]
+NAV = [("/", "Home"), ("/counties/", "County Guides"), ("/providers/", "Providers", [("/providers/ambetter/", "Ambetter")]),
+       ("/questions/", "Common Questions"), ("/about/", "How We Work")]
 
 PERSON = {
     "@type": "Person",
@@ -74,9 +75,13 @@ def head(title, desc, path, jsonld=None, og_type="article"):
 
 def nav(current):
     items = []
-    for href, label in NAV:
+    for href, label, *sub in NAV:
         cur = ' aria-current="page"' if href == current else ""
-        items.append(f'<li><a class="nav-link" href="{href}"{cur}>{label}</a></li>')
+        if sub:
+            subs = "".join(f'<li><a class="nav-link" href="{h}">{t}</a></li>' for h, t in sub[0])
+            items.append(f'<li class="has-sub"><a class="nav-link" href="{href}"{cur} aria-haspopup="true">{label} <span class="nav-caret" aria-hidden="true">&#9662;</span></a><ul class="sub-menu">{subs}</ul></li>')
+        else:
+            items.append(f'<li><a class="nav-link" href="{href}"{cur}>{label}</a></li>')
     return f"""    <nav class="site-nav" aria-label="Main">
         <div class="nav-inner">
             <a class="nav-brand" href="/"><img src="/MFHD_LOGO.png" alt="Fact-Based Healthcare Decisions logo"> <span class="nav-brand-text">Fact-Based Healthcare Decisions</span></a>
