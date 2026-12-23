@@ -139,6 +139,7 @@ New Hanover County (Wilmington, CMS rating area 15) has four Marketplace carrier
 ## Provider directories
 
 - [Ambetter North Carolina provider directory by specialty](https://factbasedhealthcaredecisions.com/providers/ambetter/): every doctor, clinician, hospital, pharmacy and facility in network on at least one Ambetter 2027 North Carolina Marketplace plan (26,328 providers), with specialty, name and each North Carolina address and county, one page per specialty; last updated December 22, 2026.
+- [Blue Cross NC North Carolina provider directory by specialty](https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/): every doctor, clinician, hospital, pharmacy and facility in network on at least one Blue Cross NC 2027 North Carolina Marketplace plan (112,097 providers), with specialty, name and each North Carolina address and county, one page per specialty; last updated December 22, 2026.
 
 ## About
 

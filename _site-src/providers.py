@@ -16,7 +16,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "ambetter_nc.json.gz")
 
 CARRIERS = [
-    dict(slug="ambetter", name="Ambetter", full="Ambetter of North Carolina (Ambetter Health)", file=SRC),
+    dict(slug="ambetter", name="Ambetter", full="Ambetter of North Carolina (Ambetter Health)", file=SRC,
+         caution='Ambetter sells different networks in different parts of the state (for example plans "with Atrium Health" around Charlotte), so a provider listed here may be in network on some Ambetter plans and not others. Always confirm a provider on the plan you are choosing in HealthCare.gov\'s lookup or <a href="https://guide.ambetterhealth.com/" target="_blank" rel="noopener">Ambetter\'s provider search</a> before you enroll, and call the office to confirm they accept Ambetter and new patients.'),
+    dict(slug="blue-cross-nc", name="Blue Cross NC", full="Blue Cross and Blue Shield of North Carolina (Blue Cross NC)",
+         file=os.path.join(HERE, "bcbsnc_nc.json.gz"),
+         caution='Blue Cross NC\'s 2027 Marketplace plans use different networks: Blue Advantage (PPO, nationwide doctors), Blue Value (POS), Blue Care (HMO), and the smaller Blue Home and Blue Local networks built around one health system (Atrium Health, Cone Health, Novant Health or UNC Health Alliance). The Networks column shows which of these each provider is in. A provider in Blue Advantage may not be in Blue Home, so match the network to the plan you are choosing, confirm in HealthCare.gov\'s lookup or <a href="https://healthnav.bcbsnc.com/" target="_blank" rel="noopener">Blue Cross NC\'s provider search</a>, and call the office before you enroll.'),
 ]
 
 ZIPS = json.load(open(os.path.join(HERE, "nc_zips.json"), encoding="utf-8"))
@@ -111,6 +115,8 @@ def build_carrier(c):
             default_sp = "Other facility"
         else:
             name = person_name(p.get("n"))
+            nn = p.get("n") if isinstance(p.get("n"), dict) else {}
+            sk = (tidy(nn.get("last", "")) + " " + tidy(nn.get("first", ""))).strip().lower() or name.lower()
             default_sp = "Specialty not listed"
         if not name:
             continue
@@ -123,7 +129,9 @@ def build_carrier(c):
             if l not in seen:
                 seen.add(l)
                 lines.append(l)
-        row = dict(fac=is_fac, name=name, sp=sp, lines=lines, acc=(p.get("acc") or "").lower())
+        if is_fac:
+            sk = name.lower()
+        row = dict(sk=re.sub(r"^[^a-z0-9]+", "", sk) or sk, fac=is_fac, name=name, sp=sp, lines=lines, acc=(p.get("acc") or "").lower(), nets=p.get("nets") or [])
         for s in sp:
             by_spec[s].append(row)
     root = f"/providers/{c['slug']}/"
@@ -143,7 +151,13 @@ def build_carrier(c):
     fac_specs = [s for s in specs if all(r["fac"] for r in by_spec[s])]
     clin_specs = [s for s in specs if s not in fac_specs]
     updated_box = f'<p class="pv-updated"><strong>Last updated {upd_h}</strong> (the date of {c["name"]}\'s provider files; we downloaded them {ret_h}). {c["name"]} updates its files daily, and we refresh these pages regularly.</p>'
-    caution = f'{c["name"]} sells different networks in different parts of the state (for example plans "with Atrium Health" around Charlotte), so a provider listed here may be in network on some {c["name"]} plans and not others. Always confirm a provider on the plan you are choosing in HealthCare.gov\'s lookup or <a href="https://guide.ambetterhealth.com/" target="_blank" rel="noopener">{c["name"]}\'s provider search</a> before you enroll, and call the office to confirm they accept {c["name"]} and new patients.'
+    caution = c["caution"]
+    has_nets = any(p.get("nets") for p in provs)
+    netc = defaultdict(int)
+    for p in provs:
+        for nn in p.get("nets") or []:
+            netc[nn] += 1
+    net_html = ("<h2 id=\"networks\">Providers in each network</h2><ul>" + "".join(f"<li><strong>{html.escape(k)}</strong>: {v:,} providers</li>" for k, v in sorted(netc.items(), key=lambda x: -x[1])) + "</ul>") if has_nets else ""
 
     # ---------- carrier index: list of specialties ----------
     def spec_list(ss):
@@ -154,6 +168,7 @@ def build_carrier(c):
 {updated_box}
 <p class="lede">Every doctor, clinician, hospital, pharmacy and other facility that {c['full']} lists as in network on at least one of its 2027 North Carolina Marketplace plans: {total:,} providers in {len(specs)} specialties and facility types. Pick a specialty to see each provider's name and every North Carolina address.</p>
 <p>{caution}</p>
+{net_html}
 <h2 id="clinicians">Doctors and other clinicians</h2>
 {spec_list(clin_specs)}
 <h2 id="facilities">Hospitals, practices, pharmacies and other facilities</h2>
@@ -164,24 +179,58 @@ def build_carrier(c):
          f"Every doctor, clinic, hospital and pharmacy in network with {c['name']}'s 2027 North Carolina Marketplace plans, by specialty: {total:,} providers with names and addresses. Last updated {upd_h}.",
          "/providers/", crumbs0 + [(None, c["name"])], body, date=retrieved, modified=data_date)
 
-    # ---------- one page per specialty ----------
+    # ---------- one page per specialty (big ones split by letter) ----------
+    MAX_ROWS = 1200
+    all_pages = []
     for s in specs:
-        rows = sorted(by_spec[s], key=lambda r: r["name"].lower())
-        out = ['<div class="table-wrap"><table class="data pv-table"><thead><tr><th>Specialty</th><th>Name</th><th>Addresses</th></tr></thead><tbody>']
-        for r in rows:
-            extra = ' <span class="pv-note">not accepting new patients</span>' if r["acc"] and "not" in r["acc"] else ""
-            out.append(f'<tr><td>{html.escape(", ".join(r["sp"]))}</td><td>{html.escape(r["name"])}{extra}</td><td>{"<br>".join(r["lines"])}</td></tr>')
-        out.append("</tbody></table></div>")
+        rows = sorted(by_spec[s], key=lambda r: (r["sk"], r["name"].lower()))
         ncounty = len(set(re.findall(r"\(([A-Za-z .]+) Co\.\)", " ".join(l for r in rows for l in r["lines"]))))
-        body = f"""
-<h1>{html.escape(s)}: {c['name']} in-network providers in North Carolina (2027)</h1>
+        # parts: consecutive first letters, each part at most MAX_ROWS rows (a single letter may exceed it)
+        by_letter = defaultdict(list)
+        for r in rows:
+            ch = r["sk"][:1].upper()
+            by_letter[ch if ch.isalpha() else "#"].append(r)
+        parts, cur, cur_letters = [], [], []
+        for ch in sorted(by_letter, key=lambda x: (x == "#", x)):
+            if cur and len(cur) + len(by_letter[ch]) > MAX_ROWS:
+                parts.append((cur_letters, cur))
+                cur, cur_letters = [], []
+            cur += by_letter[ch]
+            cur_letters.append(ch)
+        if cur:
+            parts.append((cur_letters, cur))
+        base = f"{root}{slugs[s]}/"
+        meta = []
+        for k, (letters, prow) in enumerate(parts):
+            lab = letters[0] if len(letters) == 1 else f"{letters[0]}–{letters[-1]}"
+            slug_part = "" if k == 0 else (letters[0] if len(letters) == 1 else f"{letters[0]}-{letters[-1]}").lower().replace("#", "other") + "/"
+            meta.append((lab, base + slug_part, prow, slug_part))
+        for k, (lab, url, prow, slug_part) in enumerate(meta):
+            out = ['<div class="table-wrap"><table class="data pv-table' + (' pv-nets' if has_nets else '') + '"><thead><tr><th>Specialty</th><th>Name</th>' + ('<th>Networks</th>' if has_nets else '') + '<th>Addresses</th></tr></thead><tbody>']
+            for r in prow:
+                extra = ' <span class="pv-note">not accepting new patients</span>' if r["acc"] and "not" in r["acc"] else ""
+                nets_td = f'<td>{"<br>".join(html.escape(x) for x in r["nets"])}</td>' if has_nets else ""
+                out.append(f'<tr><td>{html.escape(", ".join(r["sp"]))}</td><td>{html.escape(r["name"])}{extra}</td>{nets_td}<td>{"<br>".join(r["lines"])}</td></tr>')
+            out.append("</tbody></table></div>")
+            multi = len(meta) > 1
+            pager = ""
+            if multi:
+                links = " ".join((f'<strong>{l}</strong>' if i2 == k else f'<a href="{u}">{l}</a>') + f' <span class="pv-count">({len(pr):,})</span>' for i2, (l, u, pr, _) in enumerate(meta))
+                pager = f'<p class="pv-pager">Names {links}</p>'
+            sort_note = " Doctors and clinicians are sorted by last name." if any(not r["fac"] for r in rows) else ""
+            part_txt = f" This page lists names {lab} ({len(prow):,} providers); use the letter links to see the rest." if multi else ""
+            h1_extra = f" ({lab})" if multi else ""
+            body = f"""
+<h1>{html.escape(s)}: {c['name']} in-network providers in North Carolina (2027){h1_extra}</h1>
 {byline(updated=ret_h, data=data_line)}
 {updated_box}
-<p class="lede">{len(rows):,} {html.escape(s)} providers with addresses in {ncounty} North Carolina {"county" if ncounty == 1 else "counties"} are in network on at least one {c['full']} 2027 Marketplace plan. Each row shows every North Carolina address {c['name']} lists for that provider, with its county.</p>
+<p class="lede">{len(rows):,} {html.escape(s)} providers with addresses in {ncounty} North Carolina {"county" if ncounty == 1 else "counties"} are in network on at least one {c['full']} 2027 Marketplace plan. Each row shows every North Carolina address {c['name']} lists for that provider, with its county.{sort_note}{part_txt}</p>
 <p>{caution}</p>
-<p><label class="pv-filter">Search this page: <input type="search" id="pv-q" placeholder="Name, town, county or ZIP"></label></p>
+{pager}
+<p><label class="pv-filter">Search this page: <input type="search" id="pv-q" placeholder="{'Name, network, town, county or ZIP' if has_nets else 'Name, town, county or ZIP'}"></label></p>
 {"".join(out)}
 <p class="pv-empty" id="pv-none">No providers on this page match your search.</p>
+{pager}
 <p><a href="{root}">&larr; All {c['name']} specialties</a></p>
 <script>
 (function(){{var q=document.getElementById("pv-q");if(!q)return;var rows=[].slice.call(document.querySelectorAll(".pv-table tbody tr"));
@@ -189,12 +238,15 @@ q.addEventListener("input",function(){{var v=q.value.toLowerCase().trim();var n=
 </script>
 {cta("Is your doctor in network on the plan you're choosing?", "Our Covanu tool checks your doctors and medications against every Marketplace plan in your county, with your subsidy applied. Or book a call and we'll check them for you. Our help is free.")}
 """
-        page(f"{root}{slugs[s]}/", f"{s} in Network with {c['name']} NC (2027) | Fact-Based Healthcare Decisions",
-             f"{len(rows):,} {s} providers in North Carolina in network with {c['name']} 2027 Marketplace plans, with every address and county. Last updated {upd_h}.",
-             "/providers/", crumbs0 + [(root, c["name"]), (None, s)], body, date=retrieved, modified=data_date)
+            t_extra = f" ({lab})" if multi else ""
+            crumbs = crumbs0 + [(root, c["name"])] + ([(base, s), (None, f"Names {lab}")] if multi and k else [(None, s)])
+            page(url, f"{s} in Network with {c['name']} NC (2027){t_extra} | Fact-Based Healthcare Decisions",
+                 f"{len(rows):,} {s} providers in North Carolina in network with {c['name']} 2027 Marketplace plans, with every address and county{', names ' + lab if multi else ''}. Last updated {upd_h}.",
+                 "/providers/", crumbs, body, date=retrieved, modified=data_date)
+            all_pages.append(slugs[s] + "/" + slug_part.rstrip("/") if slug_part else slugs[s])
     print(c["name"], "providers:", total, "specialties:", len(specs))
     return dict(slug=c["slug"], name=c["name"], total=total, upd=data_date, upd_h=upd_h,
-                pages=[slugs[s] for s in specs])
+                pages=all_pages)
 
 
 RESULTS = [build_carrier(c) for c in CARRIERS if os.path.exists(c["file"])]
@@ -208,7 +260,7 @@ body = f"""
 {byline(data="Provider data: each insurer's machine-readable provider files")}
 <p class="lede">Which doctors, hospitals and pharmacies are in network with each North Carolina Marketplace insurer, specialty by specialty, from the files the insurers publish under federal rules. Each page shows the date its data was last updated.</p>
 <div class="card-grid">{items}</div>
-<p>Blue Cross NC and UnitedHealthcare directories are coming next.</p>
+<p>A UnitedHealthcare directory is coming next.</p>
 {cta()}
 """
 page("/providers/", "NC Health Insurance Provider Directories by Insurer (2027) | Fact-Based Healthcare Decisions",

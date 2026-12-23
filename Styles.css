@@ -1614,3 +1614,8 @@ details.plan > p:last-child {
     .pv-table td:first-child { color: #555; font-size: 0.85rem; }
     .pv-table td:nth-child(2) { font-weight: 600; }
 }
+.pv-nets td:nth-child(1) { width: 20%; }
+.pv-nets td:nth-child(2) { width: 22%; }
+.pv-nets td:nth-child(3) { width: 22%; font-size: 0.9rem; }
+@media (max-width: 700px) { .pv-nets td:nth-child(3) { color: #1b5e8a; } }
+.pv-pager { line-height: 2; } .pv-pager a, .pv-pager strong { margin-right: 4px; }

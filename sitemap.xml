@@ -169,6 +169,7 @@
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/dme/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/emergency-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/family-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/family-medicine/w-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/family-medicine-addiction-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/family-medicine-adolescent-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/family-medicine-adult-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -219,6 +220,7 @@
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/medical-genetics-clinical-biochemical-genetics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/medical-genetics-clinical-genetics-m-d/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/medical-group-or-practice/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/medical-group-or-practice/s-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/midwife/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/military-health-care-provider/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/neurological-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -232,6 +234,7 @@
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/nurse-practitioner-community-health/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/nurse-practitioner-critical-care-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/nurse-practitioner-family/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/nurse-practitioner-family/p-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/nurse-practitioner-gerontology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/nurse-practitioner-neonatal/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/nurse-practitioner-neonatal-critical-care/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -316,6 +319,7 @@
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/pharmacist/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/pharmacist-pharmacist-clinician-phc-clinical-pharmacy-specialist/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/pharmacy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/pharmacy/p-other/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/phlebology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physical-medicine-rehabilitation/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physical-medicine-rehabilitation-neuromuscular-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -329,6 +333,8 @@
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physical-therapist-pediatrics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physical-therapist-sports/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physician-assistant/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physician-assistant/k-v/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physician-assistant/w-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physician-assistant-medical/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/physician-assistant-surgical/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/plastic-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -411,4 +417,221 @@
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/urology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/urology-pediatric-urology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://factbasedhealthcaredecisions.com/providers/ambetter/vision/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/allergy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/ambulatory-surgery-center/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/ancillary-providers/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/ancillary-providers/p-other/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/anesthesiology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/audiology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/cardiovascular-disease/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/cardiovascular-disease/m-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/cardiovascular-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/certified-alcohol-and-drug-counselor/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/certified-behavioral-health-analyst/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/certified-behavioral-health-analyst/k-v/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/certified-behavioral-health-analyst/w-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/child-and-adolescent-psychiatry/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/child-neurology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/chiropractic/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/b/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/c/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/d-f/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/g-j/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/k-l/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/m/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/n-o/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/p-r/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/s/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/t-v/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinic/w-other/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/clinical-cardiac-electrophysiology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/colon-rectal-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/critical-care-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/dermatology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/dermatopathology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/developmental-behavioral-pediatrics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/diagnostic-radiology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/diagnostic-radiology/l-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/emergency-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/endocrinology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/endodontics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/family-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/family-medicine/d-i/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/family-medicine/j-n/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/family-medicine/o-s/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/family-medicine/t-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/gastroenterology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/b/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/c-e/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/f-g/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/h-j/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/k-l/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/m-o/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/p-r/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/s-u/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-dentistry/v-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-practice/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/general-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/genetics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/geriatric-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/gynecologic-oncology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/gynecology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/hand-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/hematologists/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/hematology-oncology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/hospice-and-palliative-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/hospital/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/immunologists/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/infectious-disease/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/internal-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/internal-medicine/f-k/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/internal-medicine/l-q/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/internal-medicine/r-v/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/internal-medicine/w-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-addictions-specialist/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker/c-f/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker/g-k/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker/l-o/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker/p-r/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker/s-v/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker/w-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker-associate/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker-associate/h-q/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-clinical-social-worker-associate/r-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-dietitian-nutritionist/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-dietitian-nutritionist/o-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-hearing-aid-dealer-fitter/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-marriage-and-family-therapists/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-marriage-and-family-therapy-associate/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-professional-counselor-associate/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-professional-counselor-associate/m-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/licensed-psychological-associate/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/maternal-fetal-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/medical-oncology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/mental-health-nurse/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/midwife-certified-nurse/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/neonatal-perinatal/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nephrology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/neurology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/neuromusculoskeletal-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/neurosurgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nuclear-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-anesthetist-certified-registered/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner/l-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-acute-care/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-adult-health/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-critical-care-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/b/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/c-d/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/e-g/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/h-j/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/k-l/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/m-o/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/p-r/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/s-t/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-family/u-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-gerontology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-neonatal/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-neonatal-critical-care/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-obstetrics-gynecology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-pediatrics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-pediatrics-critical-care/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-perinatal/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-primary-care/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-psychiatric-mental-health/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-psychiatric-mental-health/n-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/nurse-practitioner-womens-health/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/obstetrics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/obstetrics-gynecology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/obstetrics-gynecology/g-o/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/obstetrics-gynecology/p-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/occupational-health/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/occupational-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/occupational-therapy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/occupational-therapy/s-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/oncology-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/ophthalmology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/optometry/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/optometry/m-y/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/oral-maxillofacial-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/orthodontia/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/orthopedic-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/otolaryngology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/otology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pain-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pastoral-counselors/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pathology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-cardiology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-critical-care/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-dentistry/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-emergency-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-endocrinology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-gastroenterology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-hematology-oncology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-infectious-disease/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-nephrology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-orthopedic-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-pulmonology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-rheumatology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatric-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatrics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatrics/l-w/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pediatrics/y-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/periodontology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pharmacist/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physical-medicine-rehab/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physical-therapy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physical-therapy/g-l/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physical-therapy/m-r/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physical-therapy/s-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/b/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/c/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/d-f/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/g-h/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/i-k/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/l/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/m/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/n-q/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/r/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/s/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/t-v/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/physician-assistant/w-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/plastic-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/podiatry/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/preventive-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/professional-counselors/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/professional-counselors/c-f/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/professional-counselors/g-j/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/professional-counselors/k-n/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/professional-counselors/o-r/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/professional-counselors/s-v/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/professional-counselors/w-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/prosthodontics/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/psychiatry/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/psychiatry-neurology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/psychology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/public-health-general-preventive-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/pulmonary-disease/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/radiation-oncology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/reference-lab/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/registered-nurse/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/reproductive-endocrinology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/respiratory-therapy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/rheumatology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/sleep-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/speech-language-pathology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/speech-language-pathology/s-z/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/speech-therapy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/speech-occupational-physical-therapy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/sports-medicine/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/thoracic-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/urology/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://factbasedhealthcaredecisions.com/providers/blue-cross-nc/vascular-surgery/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>
