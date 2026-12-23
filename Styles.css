@@ -1619,3 +1619,4 @@ details.plan > p:last-child {
 .pv-nets td:nth-child(3) { width: 22%; font-size: 0.9rem; }
 @media (max-width: 700px) { .pv-nets td:nth-child(3) { color: #1b5e8a; } }
 .pv-pager { line-height: 2; } .pv-pager a, .pv-pager strong { margin-right: 4px; }
+.pv-facts { background: #f3f7f2; border-radius: 6px; padding: 10px 12px; }

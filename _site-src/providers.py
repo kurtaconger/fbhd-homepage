@@ -150,7 +150,8 @@ def build_carrier(c):
                 lines.append(l)
         if is_fac:
             sk = name.lower()
-        row = dict(sk=re.sub(r"^[^a-z0-9]+", "", sk) or sk, fac=is_fac, name=name, sp=sp, lines=lines, acc=(p.get("acc") or "").lower(), nets=p.get("nets") or [])
+        row_cty = sorted({ZIP2COUNTY.get(str(a[3])[:5]) for a in p["ad"]} - {None})
+        row = dict(cty=row_cty, adr=p["ad"][:3], sk=re.sub(r"^[^a-z0-9]+", "", sk) or sk, fac=is_fac, name=name, sp=sp, lines=lines, acc=(p.get("acc") or "").lower(), nets=p.get("nets") or [])
         for s in sp:
             by_spec[s].append(row)
         # county stats for the county guides: providers with at least one office in the county
@@ -212,6 +213,35 @@ def build_carrier(c):
     for s in specs:
         rows = sorted(by_spec[s], key=lambda r: (r["sk"], r["name"].lower()))
         ncounty = len(set(re.findall(r"\(([A-Za-z .]+) Co\.\)", " ".join(l for r in rows for l in r["lines"]))))
+        cc = defaultdict(int)
+        for r in rows:
+            for cty in r["cty"]:
+                cc[cty] += 1
+        topc = sorted(cc.items(), key=lambda x: (-x[1], x[0]))[:5]
+        facts = []
+        if topc:
+            facts.append("Most offices are in " + ", ".join(f'<a href="/counties/{slugify(k)}/">{k}</a> ({n:,})' for k, n in topc[:-1]) + (", and " if len(topc) > 2 else (" and " if len(topc) == 2 else "")) + (f'<a href="/counties/{slugify(topc[-1][0])}/">{topc[-1][0]}</a> ({topc[-1][1]:,})' if len(topc) > 1 else f'<a href="/counties/{slugify(topc[0][0])}/">{topc[0][0]}</a> ({topc[0][1]:,})') + " counties.")
+            missing = 100 - len(cc)
+            if missing > 0:
+                facts.append(f"{missing} of North Carolina's 100 counties have no {html.escape(s)} office on this list.")
+            else:
+                facts.append("Every North Carolina county has at least one on this list.")
+        with_acc = [r for r in rows if r["acc"]]
+        if len(with_acc) >= max(5, len(rows) // 2):
+            yes = sum(1 for r in with_acc if "not" not in r["acc"])
+            facts.append(f"{c['name']} marks {round(100 * yes / len(with_acc))}% of them as accepting new patients.")
+        if has_nets:
+            nc_ = defaultdict(int)
+            for r in rows:
+                for nn in r["nets"]:
+                    nc_[nn] += 1
+            small = [(k, v) for k, v in nc_.items() if not k.startswith(("Blue Advantage", "Blue Care", "Blue Value"))]
+            if small:
+                facts.append("In the smaller networks: " + ", ".join(f"{html.escape(k)} {round(100 * v / len(rows))}%" for k, v in sorted(small, key=lambda x: -x[1])) + ".")
+        multi_addr = sum(1 for r in rows if len(r["lines"]) > 1)
+        if multi_addr:
+            facts.append(f"{multi_addr:,} list more than one North Carolina office.")
+        facts_html = f'<p class="pv-facts"><strong>At a glance:</strong> {" ".join(facts)}</p>' if facts else ""
         # parts: consecutive first letters, each part at most MAX_ROWS rows (a single letter may exceed it)
         by_letter = defaultdict(list)
         for r in rows:
@@ -253,6 +283,7 @@ def build_carrier(c):
 {byline(updated=ret_h, data=data_line)}
 {updated_box}
 <p class="lede">{len(rows):,} {html.escape(s)} providers with addresses in {ncounty} North Carolina {"county" if ncounty == 1 else "counties"} are in network on at least one {c['full']} 2027 Marketplace plan. Each row shows every North Carolina address {c['name']} lists for that provider, with its county.{sort_note}{part_txt}</p>
+{facts_html}
 <p>{caution}</p>
 {pager}
 <p><label class="pv-filter">Search this page: <input type="search" id="pv-q" placeholder="{'Name, network, town, county or ZIP' if has_nets else 'Name, town, county or ZIP'}"></label></p>
@@ -268,9 +299,23 @@ q.addEventListener("input",function(){{var v=q.value.toLowerCase().trim();var n=
 """
             t_extra = f" ({lab})" if multi else ""
             crumbs = crumbs0 + [(root, c["name"])] + ([(base, s), (None, f"Names {lab}")] if multi and k else [(None, s)])
+            items = []
+            for i2, r in enumerate(prow[:50], 1):
+                it = {"@type": "MedicalOrganization" if r["fac"] else "Physician", "name": r["name"]}
+                adrs = [{"@type": "PostalAddress", "streetAddress": ", ".join(x for x in [tidy(a[0]), tidy(a[1])] if x),
+                         "addressLocality": tidy(a[2]), "addressRegion": "NC", "postalCode": str(a[3])[:5]} for a in r["adr"]]
+                if adrs:
+                    it["address"] = adrs if len(adrs) > 1 else adrs[0]
+                ph = phone(r["adr"][0][4]) if r["adr"] and len(r["adr"][0]) > 4 and r["adr"][0][4] else ""
+                if ph:
+                    it["telephone"] = ph
+                items.append({"@type": "ListItem", "position": i2, "item": it})
+            ld_list = {"@context": "https://schema.org", "@type": "ItemList",
+                       "name": f"{s}: {c['name']} in-network providers in North Carolina (2027){t_extra}",
+                       "numberOfItems": len(prow), "itemListElement": items}
             page(url, f"{s} in Network with {c['name'] if c['name'].endswith(' NC') else c['name'] + ' NC'} (2027){t_extra} | Fact-Based Healthcare Decisions",
                  f"{len(rows):,} {s} providers in North Carolina in network with {c['name']} 2027 Marketplace plans, with every address and county{', names ' + lab if multi else ''}. Last updated {upd_h}.",
-                 "/providers/", crumbs, body, date=retrieved, modified=data_date)
+                 "/providers/", crumbs, body, date=retrieved, modified=data_date, extra_ld=[ld_list])
             all_pages.append(slugs[s] + "/" + slug_part.rstrip("/") if slug_part else slugs[s])
     print(c["name"], "providers:", total, "specialties:", len(specs))
     COUNTY_STATS[c["slug"]] = {k: {"total": v["total"], "top": [[sp_, slugs[sp_], n] for sp_, n in sorted(v["sp"].items(), key=lambda x: -x[1]) if not all(r["fac"] for r in by_spec[sp_])][:6]}
