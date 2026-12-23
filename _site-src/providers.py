@@ -21,6 +21,9 @@ CARRIERS = [
     dict(slug="blue-cross-nc", name="Blue Cross NC", full="Blue Cross and Blue Shield of North Carolina (Blue Cross NC)",
          file=os.path.join(HERE, "bcbsnc_nc.json.gz"),
          caution='Blue Cross NC\'s 2027 Marketplace plans use different networks: Blue Advantage (PPO, nationwide doctors), Blue Value (POS), Blue Care (HMO), and the smaller Blue Home and Blue Local networks built around one health system (Atrium Health, Cone Health, Novant Health or UNC Health Alliance). The Networks column shows which of these each provider is in. A provider in Blue Advantage may not be in Blue Home, so match the network to the plan you are choosing, confirm in HealthCare.gov\'s lookup or <a href="https://healthnav.bcbsnc.com/" target="_blank" rel="noopener">Blue Cross NC\'s provider search</a>, and call the office before you enroll.'),
+    dict(slug="unitedhealthcare", name="UnitedHealthcare", full="UnitedHealthcare of North Carolina (UHC)",
+         file=[os.path.join(HERE, "uhc_nc.json.gz"), os.path.join(HERE, "uhc_pharmacies_nc.json.gz")],
+         caution='UnitedHealthcare lists these providers as in network on at least one of its 2027 North Carolina Marketplace plans; its plans do not require referrals. UnitedHealthcare may not sell Marketplace plans in every North Carolina county, so check your county guide to see whether it does in yours, confirm the provider on that plan in HealthCare.gov\'s lookup or <a href="https://www.uhc.com/find-a-doctor" target="_blank" rel="noopener">UnitedHealthcare\'s provider search</a>, and call the office before you enroll.'),
 ]
 
 ZIPS = json.load(open(os.path.join(HERE, "nc_zips.json"), encoding="utf-8"))
@@ -94,15 +97,24 @@ def addr_line(a, county=None):
 
 
 def load(c):
-    with gzip.open(c["file"], "rt", encoding="utf-8") as f:
-        d = json.load(f)
-    return d["meta"], d["providers"]
+    files = c["file"] if isinstance(c["file"], list) else [c["file"]]
+    meta, provs = None, []
+    for fn in files:
+        if not os.path.exists(fn):
+            continue
+        with gzip.open(fn, "rt", encoding="utf-8") as f:
+            d = json.load(f)
+        meta = meta or d["meta"]
+        provs += d["providers"]
+    return meta, provs
 
 
 def build_carrier(c):
     meta, provs = load(c)
     retrieved = meta["retrieved"]
-    data_date = max((p.get("lu") or "") for p in provs) or retrieved
+    from collections import Counter
+    _lus = Counter(p.get("lu") for p in provs if p.get("lu"))
+    data_date = _lus.most_common(1)[0][0] if _lus else retrieved  # the date most of the records carry
     by_spec = defaultdict(list)
     for p in provs:
         t = p.get("t")
@@ -249,7 +261,7 @@ q.addEventListener("input",function(){{var v=q.value.toLowerCase().trim();var n=
                 pages=all_pages)
 
 
-RESULTS = [build_carrier(c) for c in CARRIERS if os.path.exists(c["file"])]
+RESULTS = [build_carrier(c) for c in CARRIERS if os.path.exists(c["file"][0] if isinstance(c["file"], list) else c["file"])]
 
 # ---------- /providers/ ----------
 items = "".join(
@@ -260,7 +272,7 @@ body = f"""
 {byline(data="Provider data: each insurer's machine-readable provider files")}
 <p class="lede">Which doctors, hospitals and pharmacies are in network with each North Carolina Marketplace insurer, specialty by specialty, from the files the insurers publish under federal rules. Each page shows the date its data was last updated.</p>
 <div class="card-grid">{items}</div>
-<p>A UnitedHealthcare directory is coming next.</p>
+
 {cta()}
 """
 page("/providers/", "NC Health Insurance Provider Directories by Insurer (2027) | Fact-Based Healthcare Decisions",
