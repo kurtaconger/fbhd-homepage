@@ -150,7 +150,7 @@ def build_carrier(c):
         slugs[s] = sl
     fac_specs = [s for s in specs if all(r["fac"] for r in by_spec[s])]
     clin_specs = [s for s in specs if s not in fac_specs]
-    updated_box = f'<p class="pv-updated"><strong>Last updated {upd_h}</strong> (the date of {c["name"]}\'s provider files; we downloaded them {ret_h}). {c["name"]} updates its files daily, and we refresh these pages regularly.</p>'
+    updated_box = f'<p class="pv-updated"><strong>Last updated {upd_h}</strong> (the date of {c["name"]}\'s provider files; we downloaded them {ret_h}). {c["name"]} updates its files regularly, and so do we.</p>'
     caution = c["caution"]
     has_nets = any(p.get("nets") for p in provs)
     netc = defaultdict(int)
@@ -240,7 +240,7 @@ q.addEventListener("input",function(){{var v=q.value.toLowerCase().trim();var n=
 """
             t_extra = f" ({lab})" if multi else ""
             crumbs = crumbs0 + [(root, c["name"])] + ([(base, s), (None, f"Names {lab}")] if multi and k else [(None, s)])
-            page(url, f"{s} in Network with {c['name']} NC (2027){t_extra} | Fact-Based Healthcare Decisions",
+            page(url, f"{s} in Network with {c['name'] if c['name'].endswith(' NC') else c['name'] + ' NC'} (2027){t_extra} | Fact-Based Healthcare Decisions",
                  f"{len(rows):,} {s} providers in North Carolina in network with {c['name']} 2027 Marketplace plans, with every address and county{', names ' + lab if multi else ''}. Last updated {upd_h}.",
                  "/providers/", crumbs, body, date=retrieved, modified=data_date)
             all_pages.append(slugs[s] + "/" + slug_part.rstrip("/") if slug_part else slugs[s])
