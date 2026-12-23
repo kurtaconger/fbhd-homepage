@@ -16,7 +16,7 @@ CONTACT_BTN = '<button class="contact-btn" type="button" data-contact aria-haspo
 # The license page asks "Questions about Kurt's license...?", so its button keeps the old wording.
 CONTACT_BTN_ASK = CONTACT_BTN.replace(">Enroll Now<", ">Contact Us<")
 
-NAV = [("/", "Home"), ("/counties/", "County Guides"), ("/providers/", "Providers", [("/providers/ambetter/", "Ambetter"), ("/providers/blue-cross-nc/", "Blue Cross NC"), ("/providers/unitedhealthcare/", "UnitedHealthcare")]),
+NAV = [("/", "Home"), ("/counties/", "County Guides"), ("/providers/", "Providers", [("/providers/ambetter/", "Ambetter"), ("/providers/blue-cross-nc/", "Blue Cross NC"), ("/providers/unitedhealthcare/", "UnitedHealthcare"), ("/providers/amerihealth-caritas-next/", "AmeriHealth Caritas Next")]),
        ("/questions/", "Common Questions"), ("/about/", "How We Work")]
 
 PERSON = {

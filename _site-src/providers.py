@@ -24,6 +24,9 @@ CARRIERS = [
     dict(slug="unitedhealthcare", name="UnitedHealthcare", full="UnitedHealthcare of North Carolina (UHC)",
          file=[os.path.join(HERE, "uhc_nc.json.gz"), os.path.join(HERE, "uhc_pharmacies_nc.json.gz")],
          caution='UnitedHealthcare lists these providers as in network on at least one of its 2027 North Carolina Marketplace plans; its plans do not require referrals. UnitedHealthcare may not sell Marketplace plans in every North Carolina county, so check your county guide to see whether it does in yours, confirm the provider on that plan in HealthCare.gov\'s lookup or <a href="https://www.uhc.com/find-a-doctor" target="_blank" rel="noopener">UnitedHealthcare\'s provider search</a>, and call the office before you enroll.'),
+    dict(slug="amerihealth-caritas-next", name="AmeriHealth Caritas Next", full="AmeriHealth Caritas Next (AmeriHealth Caritas North Carolina)",
+         file=os.path.join(HERE, "amerihealth_nc.json.gz"),
+         caution='AmeriHealth Caritas Next lists these providers as in network on at least one of its 2027 North Carolina Marketplace plans. AmeriHealth Caritas Next may not sell Marketplace plans in every North Carolina county, so check your county guide to see whether it does in yours, confirm the provider on that plan in HealthCare.gov\'s lookup or <a href="https://www.amerihealthcaritasnext.com/" target="_blank" rel="noopener">AmeriHealth Caritas Next\'s website</a> (Find a Provider), and call the office before you enroll.'),
 ]
 
 ZIPS = json.load(open(os.path.join(HERE, "nc_zips.json"), encoding="utf-8"))
@@ -120,7 +123,7 @@ def build_carrier(c):
         t = p.get("t")
         is_fac = t in ("FACILITY", "GROUP") or not p.get("n")
         if t == "GROUP" or (not p.get("fn") and p.get("g") and not p.get("n")):
-            name = tidy(p.get("g"))
+            name = tidy(p.get("g") or p.get("fn"))
             default_sp = "Medical group or practice"
         elif is_fac:
             name = tidy(p.get("fn"))
