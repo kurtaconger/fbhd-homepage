@@ -27,6 +27,9 @@ CARRIERS = [
     dict(slug="amerihealth-caritas-next", name="AmeriHealth Caritas Next", full="AmeriHealth Caritas Next (AmeriHealth Caritas North Carolina)",
          file=os.path.join(HERE, "amerihealth_nc.json.gz"),
          caution='AmeriHealth Caritas Next lists these providers as in network on at least one of its 2027 North Carolina Marketplace plans. AmeriHealth Caritas Next may not sell Marketplace plans in every North Carolina county, so check your county guide to see whether it does in yours, confirm the provider on that plan in HealthCare.gov\'s lookup or <a href="https://www.amerihealthcaritasnext.com/" target="_blank" rel="noopener">AmeriHealth Caritas Next\'s website</a> (Find a Provider), and call the office before you enroll.'),
+    dict(slug="oscar", name="Oscar", full="Oscar Health Plan of North Carolina (Oscar)",
+         file=os.path.join(HERE, "oscar_nc.json.gz"), use_nets=False,
+         caution='Oscar lists these providers as in network on at least one of its 2027 North Carolina Marketplace plans. Oscar sells two kinds of NC plans: its standard plans and plans "with Atrium Health". Oscar\'s files list every provider here for both kinds, so if a particular hospital system matters to you, confirm the provider on the exact plan in HealthCare.gov\'s lookup or <a href="https://www.hioscar.com/" target="_blank" rel="noopener">Oscar\'s website</a> (Find a doctor). Oscar may not sell Marketplace plans in every North Carolina county, so check your county guide, and call the office before you enroll.'),
 ]
 
 ZIPS = json.load(open(os.path.join(HERE, "nc_zips.json"), encoding="utf-8"))
@@ -167,6 +170,9 @@ def build_carrier(c):
     clin_specs = [s for s in specs if s not in fac_specs]
     updated_box = f'<p class="pv-updated"><strong>Last updated {upd_h}</strong> (the date of {c["name"]}\'s provider files; we downloaded them {ret_h}). {c["name"]} updates its files regularly, and so do we.</p>'
     caution = c["caution"]
+    if c.get("use_nets") is False:
+        for p in provs:
+            p["nets"] = []
     has_nets = any(p.get("nets") for p in provs)
     netc = defaultdict(int)
     for p in provs:
@@ -207,7 +213,8 @@ def build_carrier(c):
             by_letter[ch if ch.isalpha() else "#"].append(r)
         parts, cur, cur_letters = [], [], []
         for ch in sorted(by_letter, key=lambda x: (x == "#", x)):
-            if cur and len(cur) + len(by_letter[ch]) > MAX_ROWS:
+            wt = lambda rs: sum(len(r["lines"]) + 1 for r in rs)  # page size grows with address lines, not just rows
+            if cur and wt(cur) + wt(by_letter[ch]) > MAX_ROWS * 2:
                 parts.append((cur_letters, cur))
                 cur, cur_letters = [], []
             cur += by_letter[ch]
